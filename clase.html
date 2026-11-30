@@ -1,0 +1,1284 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>INSUCO · Portal Integrador de Sistemas Operativos 2026</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#000000",
+            "surface-tint": "#565e74",
+            "on-secondary-fixed-variant": "#004b73",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#7c839b",
+            "inverse-surface": "#213145",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#00476e",
+            "outline": "#76777d",
+            "tertiary": "#000000",
+            "primary-container": "#131b2e",
+            "on-tertiary-container": "#009668",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "tertiary-container": "#002113",
+            "surface-container-high": "#dce9ff",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-container": "#5bb8fe",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#001d31",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#cce5ff",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed": "#131b2e",
+            "background": "#f8f9ff",
+            "on-surface-variant": "#45464d",
+            "on-surface": "#0b1c30",
+            "primary-fixed-dim": "#bec6e0",
+            "surface": "#f8f9ff",
+            "secondary": "#006398",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#3f465c",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed": "#002113",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#93ccff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-code": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-code": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Header / Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md shrink-0">
+<img alt="Logo INSUCO SO 2026" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrASBx8y3N-oapqat-QfllvWzyyH_A2oZZu3tA9nYC23NNSZbLeyZVpJDrg1460sW9XHPqT6i-Xgg5ES5GRnJrkGgm4AaaJqySvwl1ZgdGMSUvv1a2HBKl0k3wzEqxfR_O25-OfYzM663X0157S0CwXRnpCdfGUY1L68MMQVboDzbQNcJX-TDi8S_k_MmtSbNKhJy4LaTWrWzy79stD0CnwqjtNTdiTM9h7NLVRkfXyO">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface tracking-tight whitespace-nowrap">INSUCO · Sistemas Operativos 2026</span>
+<span class="font-label-badge text-label-badge text-secondary font-semibold uppercase tracking-wider">Especialidad Programación · Ecosistema Web TI</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded">
+<a aria-current="page" class="px-space-sm py-1.5 transition-all bg-surface-container-high text-on-surface font-semibold rounded" data-path="inicio" href="#">Inicio</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="el-modelo" href="#modelo-practico">El Modelo Práctico</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="topologia" href="#topologia">Arquitectura Hub &amp; Satélites</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="los-11-proyectos" href="#proyectos">Los 11 Proyectos</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="glosario" href="#glosario-tecnico">Glosario Simple</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="arquitectura-ci-cd" href="#cicd">CI/CD &amp; Deploy</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="recursos" href="#soporte">Recursos</a>
+</nav>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="hidden sm:flex items-center bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant">
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded bg-surface-container-lowest text-secondary shadow-[0_1px_4px_rgba(0,0,0,0.05)]" href="#glosario-tecnico">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Glosario</span>
+</a>
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded text-on-surface-variant hover:text-on-surface" href="#cicd">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Pipeline</span>
+</a>
+</div>
+<a class="hidden md:inline-flex items-center px-space-md py-2 bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.08)]" href="#proyectos">
+          Explorar 11 Proyectos
+        </a>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">code</span>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]">
+<div class="flex flex-col w-full">
+<!-- Hero Section & Modelo Práctico -->
+<section class="relative w-full bg-surface-container-low overflow-hidden py-space-xl" id="modelo-practico">
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[850px] h-[340px] bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-[1440px] mx-auto px-margin relative z-10">
+<!-- Metadata Tagline -->
+<div class="flex flex-wrap items-center gap-space-xs mb-space-md">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-highest text-secondary font-label-badge text-label-badge rounded font-bold uppercase tracking-wider shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              ÁREA TI · PROGRAMACIÓN &amp; SISTEMAS
+            </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 bg-surface-container text-on-surface-variant font-label-badge text-label-badge rounded">
+<span class="material-symbols-outlined text-[14px]">school</span>
+              Instituto Superior de Comercio
+            </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 bg-surface-container text-on-surface-variant font-label-badge text-label-badge rounded">
+<span class="material-symbols-outlined text-[14px]">account_circle</span>
+              Cátedra: Prof. Álvaro Tabilo
+            </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-badge text-label-badge rounded font-semibold">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+              11 Células de Desarrollo en Producción
+            </span>
+</div>
+<!-- Main Grid Hero -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-8 flex flex-col">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="p-2 bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[28px]">hub</span>
+</span>
+<span class="font-label-code text-label-code text-secondary font-semibold uppercase tracking-wider">Hub Integrador &amp; Ecosistema Descentralizado</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-extrabold mb-space-sm">
+                Proyecto Integrador — Sistemas Operativos
+              </h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant font-medium leading-relaxed mb-space-lg">
+                Portal central que enlaza y visibiliza 11 plataformas web técnicas desarrolladas por equipos en formación del área TI, bajo estándares modernos de control de versiones y despliegue automático.
+              </p>
+<!-- ¿Cómo funciona el modelo práctico? -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-md mb-space-lg relative overflow-hidden border border-outline-variant/30">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary"></div>
+<div class="flex items-center gap-2 mb-space-xs text-secondary font-title-sm text-title-sm">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span>El Modelo Práctico: ¿Cómo funciona este ecosistema?</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-space-sm leading-relaxed">
+                  En la industria del software, los proyectos no se guardan en un pendrive ni se envían por correo. En este módulo, <strong>cada equipo de desarrollo creó su propio sitio web técnico en un repositorio independiente de GitHub</strong>. Al enviar nuevo código, un robot en la nube compila y publica automáticamente la página web en Internet mediante un <em>deploy continuo en GitHub Pages</em>.
+                </p>
+<div class="p-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface-variant border-l-2 border-secondary">
+<strong>La función de este portal integrador:</strong> No reemplaza el código de los grupos. Actúa como <strong>nodo central</strong> que recopila, indexa y enlaza en vivo cada uno de los 11 sitios satélites para que cualquier usuario pueda visitarlos en un solo clic.
+                </div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-md">
+<a class="inline-flex items-center gap-space-xs px-space-lg py-3 bg-secondary text-on-secondary font-title-md text-title-md rounded-lg shadow-md hover:bg-on-secondary-container transition-all" href="#proyectos">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+<span>Ver los 11 Proyectos en Vivo</span>
+</a>
+<a class="inline-flex items-center gap-space-xs px-space-md py-3 bg-surface-container-highest text-on-surface font-title-sm text-title-sm rounded-lg hover:bg-surface-container transition-colors" href="#topologia">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+<span>Esquema Hub &amp; Satélites</span>
+</a>
+<a class="inline-flex items-center gap-space-xs px-space-md py-3 bg-primary text-on-primary font-title-sm text-title-sm rounded-lg hover:bg-surface-tint transition-colors" href="#glosario-tecnico">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Glosario Técnico Simple</span>
+</a>
+</div>
+</div>
+<!-- Terminal Visual & Telemetría -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-primary-container text-on-primary-fixed rounded-xl p-space-md shadow-xl overflow-hidden font-label-code text-label-code">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs border-b border-on-primary-container/20">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<span class="text-on-primary-container text-label-sm font-label-sm">insuco-so2026-runner</span>
+</div>
+<div class="space-y-1.5 text-[12px] leading-relaxed">
+<p class="text-tertiary-fixed-dim">$ git push origin main</p>
+<p class="text-surface-dim">→ GitHub Action iniciada...</p>
+<p class="text-surface-dim">● build: runner ubuntu-latest</p>
+<p class="text-secondary-fixed">✔ artifact: 11 sitios web compilados</p>
+<p class="text-tertiary-fixed-dim mt-2">$ curl -sI https://insuco-so2026.github.io</p>
+<p class="text-secondary-container">HTTP/2 200 OK (Despliegue activo)</p>
+<p class="text-surface-dim">protocolo: HTTPS con SSL automático</p>
+<p class="text-surface-dim">estado: 11 células en línea y sincronizadas</p>
+</div>
+</div>
+<!-- Quick Metrics -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-badge text-label-badge text-secondary uppercase font-semibold">Equipos TI</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">groups</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">11</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Repositorios independientes</p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-badge text-label-badge text-on-tertiary-container uppercase font-semibold">Deploy</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">cloud_done</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold">100%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Publicados en GitHub Pages</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: El Flujo de Trabajo en 3 Pasos Simples -->
+<section class="w-full py-space-xl bg-surface border-b border-outline-variant/20">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-sm mb-space-lg">
+<div>
+<span class="font-label-code text-label-code text-secondary uppercase tracking-widest font-semibold">El Proceso de Desarrollo Técnico</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold mt-1">Cómo se Construye y Despliega Cada Proyecto</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+              Un flujo de trabajo profesional simplificado: del editor de código al portal en la web.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Paso 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary mb-space-md">
+<span class="material-symbols-outlined text-[26px]">code</span>
+</div>
+<div class="font-label-code text-label-code text-secondary font-bold mb-1">PASO 1</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs">
+                  Desarrollo en Repositorio Propio
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Cada equipo trabaja en su propio repositorio en GitHub. Redactan el contenido, preparan guías interactivas y diagramas en HTML/CSS, manteniendo un registro de cambios (<code class="bg-surface-container px-1 py-0.5 rounded text-xs">commits</code>).
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-outline-variant/30 text-xs text-on-surface-variant">
+<strong>En palabras simples:</strong> Cada grupo tiene su propia carpeta digital en la nube sin interferir con los demás.
+              </div>
+</div>
+<!-- Paso 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-space-md">
+<span class="material-symbols-outlined text-[26px]">bolt</span>
+</div>
+<div class="font-label-code text-label-code text-secondary font-bold mb-1">PASO 2</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs">
+                  Automatización con GitHub Actions
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Al subir los cambios (<code class="bg-surface-container px-1 py-0.5 rounded text-xs">git push</code>), un robot virtual revisa los archivos y los publica en Internet de inmediato a través de GitHub Pages con certificado SSL seguro.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-outline-variant/30 text-xs text-on-surface-variant">
+<strong>En palabras simples:</strong> No hay que subir nada manualmente; el sistema publica la web de forma automática en 30 segundos.
+              </div>
+</div>
+<!-- Paso 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/20 flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface mb-space-md">
+<span class="material-symbols-outlined text-[26px]">devices</span>
+</div>
+<div class="font-label-code text-label-code text-secondary font-bold mb-1">PASO 3</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs">
+                  Integración en el Portal Hub
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Este portal reúne los 11 enlaces directos, sus fichas temáticas y objetivos técnicos, ofreciendo una experiencia unificada y profesional para toda la comunidad técnica.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-outline-variant/30 text-xs text-on-surface-variant">
+<strong>En palabras simples:</strong> Una sola puerta de entrada para conocer las 11 webs creadas por los equipos.
+              </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Esquema Topológico Visual (Hub y Satélites) -->
+<section class="w-full py-space-xl bg-surface-container-low overflow-hidden" id="topologia">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-code text-label-code text-secondary font-semibold uppercase tracking-wider">Topología de Distribución</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">
+              Arquitectura Hub &amp; Satélites Independientes
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Cada equipo administra un repositorio satélite con su propio ciclo de vida. Si un equipo actualiza su web, solo su sitio se recompila, asegurando cero fallas cruzadas.
+            </p>
+</div>
+<!-- Topologic Diagram -->
+<div class="bg-surface-container-lowest p-space-lg md:p-space-xl rounded-xl shadow-lg relative border border-outline-variant/30">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<!-- Left Satellites: Grupos 1 al 5 -->
+<div class="lg:col-span-3 space-y-space-xs">
+<div class="flex items-center gap-2 mb-2 font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+                  Satélites Bloque 1: Base &amp; CLI
+                </div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G01</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">CMD &amp; PowerShell</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim" title="Online via GitHub Pages"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G02</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Virtualización &amp; VMs</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G03</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Instalación SO Locales</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G04</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Hardware &amp; Drivers</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G05</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Redes &amp; TCP/IP</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+</div>
+<!-- Center Hub Node -->
+<div class="lg:col-span-6 flex flex-col items-center justify-center p-space-md text-center relative">
+<div class="w-52 h-52 rounded-full bg-surface-container-high flex flex-col items-center justify-center shadow-xl p-space-md relative z-10 transition-transform duration-300 hover:scale-105 border-4 border-surface-container-lowest">
+<div class="w-14 h-14 rounded-full bg-secondary text-on-secondary flex items-center justify-center mb-2 shadow-md">
+<span class="material-symbols-outlined text-[32px]">lan</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold">PORTAL CENTRAL</h4>
+<span class="font-label-badge text-label-badge text-secondary font-mono">Hub Integrador 2026</span>
+<span class="mt-1 px-2.5 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed font-label-badge text-[10px] rounded-full uppercase font-bold">Índice Conector</span>
+</div>
+<div class="mt-space-md max-w-sm bg-surface-container-low p-space-sm rounded-lg text-center font-body-sm text-body-sm text-on-surface-variant">
+<strong>Principio de Aislamiento:</strong> 11 repositorios en GitHub + 11 despliegues en GitHub Pages independientes conectados aquí.
+                </div>
+</div>
+<!-- Right Satellites: Grupos 6 al 11 -->
+<div class="lg:col-span-3 space-y-space-xs">
+<div class="flex items-center gap-2 mb-2 font-label-badge text-label-badge text-secondary font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">security</span>
+                  Satélites Bloque 2: Redes &amp; Seguridad
+                </div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G06</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Servidores Linux/Win</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G07</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Usuarios &amp; Permisos ACL</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G08</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Periféricos &amp; Buses</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G09</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Seguridad &amp; Parches</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G10</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Mantenimiento &amp; Soporte</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg shadow-sm flex items-center justify-between group hover:bg-surface-container transition-all">
+<div class="flex items-center gap-2">
+<span class="font-label-code text-label-code font-bold text-secondary">G11</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Servicios Red (DNS/DHCP)</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Glosario Técnico Simple ("En palabras simples") -->
+<section class="w-full py-space-xl bg-surface border-y border-outline-variant/20" id="glosario-tecnico">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">menu_book</span>
+<span class="font-label-code text-label-code text-secondary uppercase font-semibold">Conceptos Clave para Todo Público</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mb-space-xs">
+            📖 Glosario Técnico en Palabras Simples
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-space-lg">
+            Las tecnologías explicadas de forma cercana y cotidiana para principiantes, estudiantes y entusiastas tecnológicos.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Concepto 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Código &amp; Versiones</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">Repositorio (Repo)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Es la carpeta del proyecto en GitHub. Guarda todo el código y además registra un historial completo de quién modificó qué cosa y cuándo.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Tu cuaderno digital que nunca pierde hojas ni cambios.
+              </div>
+</div>
+<!-- Concepto 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Control de Cambios</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">Commit y Push</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong>Commit:</strong> Sacar una foto instantánea para guardar los avances con un mensaje explicativo.<br>
+<strong>Push:</strong> Enviar esos avances desde la computadora local a Internet (GitHub).
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Guardar partida y luego sincronizarla en la nube.
+              </div>
+</div>
+<!-- Concepto 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Automatización</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">CI/CD y Pipeline</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Conjunto de instrucciones automáticas para revisar, compilar y publicar el sitio web apenas alguien envía código nuevo, sin tener que hacerlo a mano.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Una cinta transportadora industrial para código.
+              </div>
+</div>
+<!-- Concepto 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Servidor en la Nube</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">Workflow y Runner</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong>Workflow:</strong> El archivo (<code class="text-xs">deploy.yml</code>) con la receta de pasos.<br>
+<strong>Runner:</strong> La computadora virtual que ejecuta esos pasos en segundos.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> El manual de cocina y el robot cocinero que lo sigue.
+              </div>
+</div>
+<!-- Concepto 5 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Publicación Web</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">Deploy y Hosting</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong>Hosting:</strong> El lugar físico o virtual donde viven los archivos web.<br>
+<strong>Deploy:</strong> La acción de publicar la web para que todo el mundo pueda abrirla.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Arrendar un local comercial e inaugurar la vitrina.
+              </div>
+</div>
+<!-- Concepto 6 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Infraestructura Libre</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">GitHub Pages &amp; Artefacto</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Servicio gratuito de GitHub que aloja sitios web estáticos con HTTPS seguro a partir de un paquete comprimido (<code class="text-xs">artifact</code>).
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Servidor web gratis y seguro directo desde tu cuenta.
+              </div>
+</div>
+<!-- Concepto 7 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Sistemas Operativos</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">Máquina Virtual (VM)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                  Un computador completo simulado por software dentro de tu computador real, permitiendo probar Linux o Windows sin riesgo alguno.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> Un computador dentro de otro computador.
+              </div>
+</div>
+<!-- Concepto 8 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-secondary font-bold uppercase">Consola &amp; Seguridad</span>
+<h4 class="font-title-sm text-title-sm text-on-surface font-bold mt-1 mb-1">CLI, Shell y Permisos ACL</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong>CLI/Shell:</strong> La pantalla negra donde das órdenes al sistema escribiendo texto.<br>
+<strong>ACL:</strong> Reglas que deciden quién puede leer, escribir o ejecutar un archivo.
+                </p>
+</div>
+<div class="mt-3 pt-2 bg-surface-container-low px-2.5 py-1.5 rounded text-[11px] text-on-surface font-medium">
+                💡 <em>En simple:</em> El control remoto del sistema y las llaves de cada puerta.
+              </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Los 11 Proyectos Técnicos Independientes -->
+<section class="w-full py-space-xl bg-surface" id="proyectos">
+<div class="max-w-[1440px] mx-auto px-margin">
+<!-- Section Header with Filters -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md mb-space-lg">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">folder_copy</span>
+<span class="font-label-code text-label-code text-secondary uppercase font-semibold">Portafolio Web de los Equipos</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold">
+                🗂️ Los 11 Proyectos Técnicos Independientes
+              </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-1">
+                Explora las plataformas web educativas desarrolladas por los equipos de desarrollo. Cada proyecto cuenta con su propio repositorio en GitHub, documentación técnica y laboratorios interactivos.
+              </p>
+</div>
+<!-- Filter Controls -->
+<div class="flex flex-wrap items-center gap-1.5 bg-surface-container-low p-1.5 rounded-lg shadow-sm" id="project-filters">
+<button class="filter-btn active-filter px-space-sm py-1.5 rounded font-label-badge text-label-badge font-semibold bg-secondary text-on-secondary shadow-sm transition-all" data-filter="all" type="button">
+                Todos los Proyectos (11)
+              </button>
+<button class="filter-btn px-space-sm py-1.5 rounded font-label-badge text-label-badge font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-filter="oa1" type="button">
+                Bloque 1: Consola, Configuración &amp; Hardware (1-4)
+              </button>
+<button class="filter-btn px-space-sm py-1.5 rounded font-label-badge text-label-badge font-semibold text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-filter="oa2" type="button">
+                Bloque 2: Redes, Servidores &amp; Seguridad (5-11)
+              </button>
+</div>
+</div>
+<!-- 11 Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg mb-space-xl" id="projects-grid">
+<!-- Grupo 1 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa1">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 01
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-secondary bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Línea de Comandos
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  CMD, PowerShell y Shell de Comandos
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Guía técnica práctica sobre comandos de administración, automatización de scripts Batch, variables de entorno y canalizaciones Bash en Windows y Linux.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Manipulación del sistema de archivos, permisos y scripts desde la terminal sin interfaz gráfica.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_1]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 1</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 2 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa1">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 02
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-secondary bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Entornos Aislados
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Virtualización y Máquinas Virtuales
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Fundamentos de hipervisores (VirtualBox, VMware, KVM), asignación eficiente de memoria RAM, núcleos vCPU y creación de snapshots de respaldo.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Creación y ejecución de sistemas operativos en paralelo sobre un mismo equipo de cómputo físico.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_2]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 2</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 3 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa1">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 03
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-secondary bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Instalación &amp; Boot
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Instalación de Sistemas Operativos Locales
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Particionado de discos GPT/MBR, configuración de arranque seguro UEFI/BIOS, creación de medios booteables USB y configuración Dual-Boot.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Puesta en marcha de sistemas desde cero respetando compatibilidad de hardware y requerimientos de usuario.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_3]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 3</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 4 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa1">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 04
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-secondary bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Rendimiento &amp; Drivers
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Administración de Hardware y Optimización
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Monitoreo de CPU y memoria, instalación de controladores de dispositivos, optimización de almacenamiento SSD y lectura de telemetría del sistema.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Diagnóstico y mejora del rendimiento del computador mediante ajustes de configuración y controladores.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_4]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 4</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 5 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 05
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Conectividad IP
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Redes y Configuración de Equipos
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Direccionamiento IPv4 e IPv6, máscaras de subred, resolución de conflictos IP y diagnóstico de conectividad mediante herramientas como ping y traceroute.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Conexión e integración de equipos en redes locales alámbricas e inalámbricas estables.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_5]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 5</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 6 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 06
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Servidores &amp; Roles
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Instalación y Configuración de Servidores
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Despliegue de servicios centrales en Windows Server y servidores Linux Ubuntu Server en modo texto con acceso remoto seguro vía SSH.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Instalación y configuración de servidores dedicados a prestar servicios en entornos corporativos.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_6]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 6</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 7 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 07
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Control de Acceso
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Usuarios, Grupos y Permisos ACL
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Gestión de usuarios y grupos de trabajo, matrices de permisos en sistemas POSIX (chmod/chown) y listas de control de acceso avanzadas en NTFS.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Aplicación de políticas de seguridad para que cada usuario acceda únicamente a los datos permitidos.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_7]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 7</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 8 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 08
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Periféricos &amp; Buses
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Periféricos y Dispositivos de Comunicación
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Configuración de impresoras compartidas (servidor CUPS), puertos USB/PCIe e interfaces de comunicación serial y red en equipos de trabajo.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Integración y resolución de problemas con impresoras, escáneres y dispositivos externos.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_8]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 8</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 9 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 09
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Ciberseguridad Base
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Seguridad, Parches e Integridad del Sistema
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Reglas de cortafuegos (Firewalls UFW/iptables), políticas de cifrado de almacenamiento, auditoría de eventos y despliegue preventivo de parches de seguridad.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Protección activa del sistema contra accesos no autorizados y gestión de actualizaciones críticas.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_9]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 9</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 10 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 10
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Soporte &amp; Fallas
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Mantenimiento y Solución de Problemas
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Diagnóstico de errores críticos (pantallas azules y kernel panics), recuperación de puntos de restauración, revisión de logs del sistema y planes de respaldo.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Técnicas de soporte técnico, recuperación de datos y resolución de fallas operativas frecuentes.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_10]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 10</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Grupo 11 -->
+<div class="project-card group bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden border border-outline-variant/30" data-category="oa2">
+<div class="p-space-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-space-sm py-0.5 bg-primary-container text-tertiary-fixed-dim rounded font-label-code text-label-code font-bold">
+                    GRUPO 11
+                  </span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge text-on-tertiary-container bg-surface-container px-space-xs py-0.5 rounded font-semibold">
+                    Servicios de Red
+                  </span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs group-hover:text-secondary transition-colors">
+                  Servicios de Red y Recursos Compartidos
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md line-clamp-3">
+                  Configuración de servidores DNS, asignación automática de direcciones con DHCP y creación de carpetas compartidas con permisos mediante Samba y NFS.
+                </p>
+<div class="space-y-1 mb-space-md font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-lg">
+<div class="text-on-surface font-semibold">Enfoque formativo:</div>
+<div>Servicios esenciales para que múltiples computadores colaboren y compartan archivos en red local.</div>
+</div>
+</div>
+<div class="p-space-lg pt-0">
+<a class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-space-md bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-sm" href="[URL_GRUPO_11]" rel="noopener noreferrer" target="_blank">
+<span>Visitar Proyecto Grupo 11</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Tabla Consolidada: Matriz de Despacho (Data Table) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden border border-outline-variant/30">
+
+<div class="overflow-x-auto">
+
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Arquitectura CI/CD con GitHub Actions -->
+<section class="w-full py-space-xl bg-surface-container-low overflow-hidden" id="cicd">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-code text-label-code text-secondary font-semibold uppercase tracking-wider">DevOps &amp; Publicación Automática</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">
+              🚀 El Pipeline de Despliegue con GitHub Actions
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Desde el editor del desarrollador a Internet en menos de 45 segundos. Descubre cómo cada confirmación de código (<code class="font-label-code text-label-code bg-surface-container px-1 py-0.5 rounded">git push</code>) se valida y publica automáticamente sin pasos manuales.
+            </p>
+</div>
+<!-- 4-Step Pipeline Flow -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-label-code text-label-code font-bold">1</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">terminal</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold mb-1">
+                  Paso 1: Envío de Código
+                </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  El desarrollador trabaja en su editor local y ejecuta <code class="font-label-code text-[11px] bg-surface-container px-1 rounded">git push origin main</code>. Los archivos actualizados viajan al repositorio en GitHub.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs font-label-badge text-label-badge text-secondary">
+                TRIGGER: EVENTO PUSH
+              </div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between"><div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-label-code text-label-code font-bold">2</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">sensors</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold mb-1">
+                  Paso 2: Detección Automática
+                </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+                  GitHub detecta el evento y lee el archivo de recetas <code class="font-label-code text-[11px] bg-surface-container px-1 rounded">deploy.yml</code> ubicado dentro de la carpeta oculta <code class="font-label-code text-[11px] bg-surface-container px-1 rounded">.github/workflows</code>.
+                </p>
+<div class="bg-surface-container-low p-2 rounded-lg border border-outline-variant/30 mb-space-sm">
+<div class="flex items-center gap-1 text-[11px] font-semibold text-secondary uppercase font-label-badge mb-1">
+<span class="material-symbols-outlined text-[14px]">settings</span>
+<span>Ruta de Activación en GitHub:</span>
+</div>
+<p class="font-label-code text-[11px] leading-relaxed text-on-surface-variant">
+                    Settings → Pages → Build and deployment: <strong class="text-on-surface">GitHub Actions</strong>
+</p>
+</div>
+<a class="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-space-sm bg-surface-container hover:bg-surface-container-high text-secondary hover:text-on-secondary-container font-label-code text-label-code rounded border border-outline-variant/30 transition-colors shadow-sm" href="https://docs.github.com/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Guía Paso a Paso en GitHub</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="mt-space-md pt-space-xs font-label-badge text-label-badge text-secondary flex items-center justify-between">
+<span>ACTIVACIÓN DE WORKFLOW</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">check_circle</span>
+</div></div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-label-code text-label-code font-bold">3</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">memory</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold mb-1">
+                  Paso 3: Máquina Virtual Runner
+                </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Una computadora virtual Linux (<code class="font-label-code text-[11px] bg-surface-container px-1 rounded">ubuntu-latest</code>) se enciende en la nube, descarga el código y genera el paquete de publicación (<code class="text-xs">artifact</code>).
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs font-label-badge text-label-badge text-tertiary-fixed-dim">
+                PROCESAMIENTO EN LA NUBE
+              </div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-8 h-8 rounded bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-label-code text-label-code font-bold">4</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">public</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface font-bold mb-1">
+                  Paso 4: Despliegue en GitHub Pages
+                </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  El sitio se envía a servidores de alcance global. La web queda inmediatamente actualizada con certificado SSL HTTPS garantizado y URL pública.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs font-label-badge text-label-badge text-on-tertiary-container font-semibold">
+                ESTADO: 200 EN LÍNEA
+              </div>
+</div>
+</div>
+<!-- Code Inspector: deploy.yml -->
+<div class="bg-primary-container text-on-primary-fixed rounded-xl overflow-hidden shadow-xl border border-outline-variant/30">
+<div class="p-space-md bg-surface-container-lowest/10 flex items-center justify-between border-b border-on-primary-container/20">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-container text-[20px]">code</span>
+<span class="font-label-code text-label-code text-surface-bright font-bold">.github/workflows/deploy.yml</span>
+<span class="px-2 py-0.5 bg-surface-container-lowest/20 rounded font-label-badge text-[10px] text-tertiary-fixed-dim uppercase">Plantilla Oficial Comentada</span>
+</div>
+<button class="inline-flex items-center gap-1 font-label-code text-label-code px-space-sm py-1 bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 rounded text-surface-bright transition-colors" onclick="navigator.clipboard.writeText(document.getElementById('yaml-code').innerText)" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copiar YAML</span>
+</button>
+</div>
+<pre class="p-space-lg font-label-code text-[13px] leading-relaxed overflow-x-auto text-secondary-fixed" id="yaml-code"><code><span class="text-on-primary-container"># Flujo de Publicación Continua Oficial - Módulo de Sistemas Operativos</span>
+<span class="text-tertiary-fixed-dim">name:</span> Publicar Proyecto Web en GitHub Pages
+
+<span class="text-tertiary-fixed-dim">on:</span>
+  <span class="text-tertiary-fixed-dim">push:</span>
+    <span class="text-tertiary-fixed-dim">branches:</span> [<span class="text-surface-bright">"main"</span>]  <span class="text-on-primary-container"># Se activa automáticamente cada vez que enviamos código a la rama main</span>
+
+<span class="text-tertiary-fixed-dim">permissions:</span>
+  <span class="text-tertiary-fixed-dim">contents:</span> read       <span class="text-on-primary-container"># Permite al robot leer los archivos del repositorio</span>
+  <span class="text-tertiary-fixed-dim">pages:</span> write          <span class="text-on-primary-container"># Permite publicar en GitHub Pages</span>
+  <span class="text-tertiary-fixed-dim">id-token:</span> write       <span class="text-on-primary-container"># Autenticación segura con la infraestructura de GitHub</span>
+
+<span class="text-tertiary-fixed-dim">concurrency:</span>
+  <span class="text-tertiary-fixed-dim">group:</span> <span class="text-surface-bright">"pages"</span>
+  <span class="text-tertiary-fixed-dim">cancel-in-progress:</span> false
+
+<span class="text-tertiary-fixed-dim">jobs:</span>
+  <span class="text-tertiary-fixed-dim">deploy:</span>
+    <span class="text-tertiary-fixed-dim">environment:</span>
+      <span class="text-tertiary-fixed-dim">name:</span> github-pages
+      <span class="text-tertiary-fixed-dim">url:</span> ${{ steps.deployment.outputs.page_url }}
+    <span class="text-tertiary-fixed-dim">runs-on:</span> ubuntu-latest  <span class="text-on-primary-container"># Se ejecuta en una máquina virtual Linux en la nube</span>
+    
+    <span class="text-tertiary-fixed-dim">steps:</span>
+      - <span class="text-tertiary-fixed-dim">name:</span> Descargar archivos del repositorio
+        <span class="text-tertiary-fixed-dim">uses:</span> actions/checkout@v4
+
+      - <span class="text-tertiary-fixed-dim">name:</span> Configurar entorno de GitHub Pages
+        <span class="text-tertiary-fixed-dim">uses:</span> actions/configure-pages@v4
+
+      - <span class="text-tertiary-fixed-dim">name:</span> Empaquetar archivos web para entrega
+        <span class="text-tertiary-fixed-dim">uses:</span> actions/upload-pages-artifact@v3
+        <span class="text-tertiary-fixed-dim">with:</span>
+          <span class="text-tertiary-fixed-dim">path:</span> <span class="text-surface-bright">'.'</span>  <span class="text-on-primary-container"># Empaqueta todo el contenido web de la carpeta raíz</span>
+
+      - <span class="text-tertiary-fixed-dim">name:</span> Publicar en los servidores de GitHub Pages
+        <span class="text-tertiary-fixed-dim">id:</span> deployment
+        <span class="text-tertiary-fixed-dim">uses:</span> actions/deploy-pages@v4  <span class="text-on-primary-container"># Sitio disponible públicamente en Internet</span></code></pre>
+</div>
+</div>
+</section>
+<!-- Section: Soporte & Mesa Técnica -->
+<section class="w-full py-space-xl bg-surface" id="soporte">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center">
+<div class="lg:col-span-7 flex flex-col">
+<span class="font-label-code text-label-code text-secondary uppercase font-semibold">Acompañamiento y Asesoría Técnica</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1 mb-space-sm">
+                Resolución de Dudas &amp; Buenas Prácticas
+              </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+                Para que cada proyecto funcione sin inconvenientes, los equipos de desarrollo aplican estándares de la industria del software:
+              </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md mb-space-lg">
+<div class="p-space-md bg-surface-container-low rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">folder_open</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Rutas Relativas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    Usa siempre rutas del tipo <code class="text-xs">./img/foto.png</code> en lugar de rutas absolutas para que las imágenes carguen bien en GitHub Pages.
+                  </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">settings</span>
+<span class="font-title-sm text-title-sm text-on-surface font-bold">Configuración de Pages</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    En tu repositorio, recuerda verificar que en <em>Settings &gt; Pages &gt; Build and deployment</em> la fuente esté asignada a <strong>GitHub Actions</strong>.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Card Docente y Contacto -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-lg relative overflow-hidden border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-space-md">
+<span class="material-symbols-outlined text-[28px]">support_agent</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface font-bold mb-space-xs">
+                  Cátedra &amp; Mesa de Ayuda Técnica
+                </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+                  ¿Dudas sobre cómo configurar el archivo YAML o resolver problemas con commits? Consulta los canales de apoyo del módulo:
+                </p>
+<div class="space-y-space-xs mb-space-md font-body-sm text-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">person</span>
+<span class="font-semibold">Docente Titular:</span> Prof. Álvaro Tabilo
+                  </div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">alternate_email</span>
+<span class="font-mono text-secondary">alvaro.tabilo@insuco-edu.cl</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">terminal</span>
+<span>Taller de Programación y Redes</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container rounded-lg font-label-code text-label-code text-secondary font-medium">
+                  💡 Tip: Consulta la pestaña <code class="font-bold">Actions</code> en tu repositorio para revisar los registros en caso de error.
+                </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Interactive JavaScript for Category Filter Micro-Interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
+      const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filterValue = button.getAttribute('data-filter');
+
+          // Toggle Active Button Styles
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+            btn.classList.add('text-on-surface-variant');
+          });
+          button.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+          button.classList.remove('text-on-surface-variant');
+
+          // Filter Cards
+          projectCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.display = 'flex';
+              card.style.opacity = '1';
+            } else {
+              card.style.display = 'none';
+              card.style.opacity = '0';
+            }
+          });
+        });
+      });
+    });
+  </script>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low text-on-surface-variant mt-space-xl border-t border-outline-variant/30">
+<div class="max-w-[1440px] mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">school</span>
+<span class="font-title-md text-title-md text-on-surface">INSUCO Chile</span>
+</div>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Instituto Superior de Comercio. Especialidad Técnico Profesional en Programación. Módulo de Sistemas Operativos 2026.
+          </p>
+<div class="inline-flex items-center gap-2 px-space-sm py-1 bg-surface-container rounded font-label-badge text-label-badge text-secondary font-medium">
+<span>PROGRAMACIÓN &amp; SISTEMAS</span>
+</div>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ejes Formativos</h4>
+<ul class="space-y-space-xs font-body-sm text-body-sm">
+<li>• Arquitectura de Software y Sistemas Operativos</li>
+<li>• Automatización por Consola de Comandos y Scripts</li>
+<li>• Redes de Computadores y Protocolos TCP/IP</li>
+<li>• Control de Versiones con Git y GitHub</li>
+<li>• Integración y Despliegue Continuo (CI/CD)</li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Cátedra Técnica</h4>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold mb-1">Prof. Álvaro Tabilo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Docente Especialidad Programación &amp; Arquitectura de Software</p>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm">
+<a class="inline-flex items-center gap-1.5 text-secondary hover:underline font-label-code text-label-code" href="#">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>github.com/insuco-so2026</span>
+</a>
+<a class="inline-flex items-center gap-1.5 text-secondary hover:underline font-label-code text-label-code" href="#">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+<span>ci.insuco-edu.cl</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ecosistema Web TI</h4>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Desarrollo práctico con 11 proyectos satélites en repositorios independientes, workflows en GitHub Actions y entrega continua en GitHub Pages.
+          </p>
+<div class="font-label-badge text-label-badge bg-surface-container px-space-sm py-1 rounded inline-block text-on-surface-variant font-mono">
+            v2.6.4-stable-insuco
+          </div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm">
+<div class="text-center sm:text-left">
+<span>© 2026 INSUCO · Especialidad Programación. Portal Integrador de Proyectos Técnicos.</span>
+</div>
+<div class="flex items-center gap-space-md font-label-code text-label-code text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Repositorio Central</a>
+<a class="hover:text-secondary transition-colors" href="#glosario-tecnico">Glosario Simple</a>
+<a class="hover:text-secondary transition-colors" href="#proyectos">11 Proyectos</a>
+</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>

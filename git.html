@@ -1,0 +1,669 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<title>INSUCO · Portal Integrador de Sistemas Operativos 2026</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#000000",
+            "surface-tint": "#565e74",
+            "on-secondary-fixed-variant": "#004b73",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#7c839b",
+            "inverse-surface": "#213145",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#00476e",
+            "outline": "#76777d",
+            "tertiary": "#000000",
+            "primary-container": "#131b2e",
+            "on-tertiary-container": "#009668",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "tertiary-container": "#002113",
+            "surface-container-high": "#dce9ff",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-container": "#5bb8fe",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#001d31",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#cce5ff",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed": "#131b2e",
+            "background": "#f8f9ff",
+            "on-surface-variant": "#45464d",
+            "on-surface": "#0b1c30",
+            "primary-fixed-dim": "#bec6e0",
+            "surface": "#f8f9ff",
+            "secondary": "#006398",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#3f465c",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed": "#002113",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#93ccff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-code": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-code": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Header / Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md shrink-0">
+<img alt="Logo INSUCO SO 2026" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrASBx8y3N-oapqat-QfllvWzyyH_A2oZZu3tA9nYC23NNSZbLeyZVpJDrg1460sW9XHPqT6i-Xgg5ES5GRnJrkGgm4AaaJqySvwl1ZgdGMSUvv1a2HBKl0k3wzEqxfR_O25-OfYzM663X0157S0CwXRnpCdfGUY1L68MMQVboDzbQNcJX-TDi8S_k_MmtSbNKhJy4LaTWrWzy79stD0CnwqjtNTdiTM9h7NLVRkfXyO">
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface tracking-tight whitespace-nowrap">INSUCO · Sistemas Operativos 2026</span>
+<span class="font-label-badge text-label-badge text-secondary font-semibold uppercase tracking-wider">Especialidad Programación · Ecosistema Web TI</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded">
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="inicio" href="#">Inicio</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="el-modelo" href="#modelo-practico">El Modelo Práctico</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="topologia" href="#topologia">Arquitectura Hub &amp; Satélites</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="los-11-proyectos" href="#proyectos">Los 11 Proyectos</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="glosario" href="#glosario-tecnico">Glosario Simple</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="arquitectura-ci-cd" href="#cicd">CI/CD &amp; Deploy</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="recursos" href="#soporte">Recursos</a>
+</nav>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="hidden sm:flex items-center bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant">
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded bg-surface-container-lowest text-secondary shadow-[0_1px_4px_rgba(0,0,0,0.05)]" href="#glosario-tecnico">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Glosario</span>
+</a>
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded text-on-surface-variant hover:text-on-surface" href="#cicd">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Pipeline</span>
+</a>
+</div>
+<a class="hidden md:inline-flex items-center px-space-md py-2 bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.08)]" href="#proyectos">
+          Explorar 11 Proyectos
+        </a>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">code</span>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- 1. Encabezado / Hero de la Guía -->
+<section class="relative w-full bg-surface-container-low py-space-xl overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-secondary-fixed/40 blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-tertiary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="relative max-w-[1440px] mx-auto px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-space-sm py-1 rounded bg-primary text-on-primary font-label-badge text-label-badge uppercase tracking-wider">
+              3.º Medio · Programación
+            </span>
+<span class="px-space-sm py-1 rounded bg-surface-container-lowest text-secondary font-label-badge text-label-badge shadow-sm">
+              Guía de Clase Proyectable
+            </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+            Ecosistema Git, GitHub y Despliegue Automático
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            Guía práctica para publicar páginas web estáticas en GitHub Pages paso a paso (3.º Medio — Programación)
+          </p>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-sm">
+<div class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">computer</span>
+<span class="font-label-badge text-label-badge">Git Local</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">cloud_upload</span>
+<span class="font-label-badge text-label-badge">GitHub Cloud</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">smart_toy</span>
+<span class="font-label-badge text-label-badge">GitHub Actions</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[18px]">public</span>
+<span class="font-label-badge text-label-badge">GitHub Pages</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-4">
+<div class="bg-primary-container text-on-primary rounded-xl p-space-lg shadow-xl">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge text-tertiary-fixed-dim uppercase">Objetivo de Hoy</span>
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[22px]">rocket_launch</span>
+</div>
+<p class="font-title-md text-title-md text-on-primary mb-space-md">
+              De tu computador a una URL pública en Internet en 4 pasos.
+            </p>
+<div class="bg-primary/60 rounded-lg p-space-md font-label-code text-label-code text-secondary-fixed">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-tertiary-fixed-dim">$</span>
+<span>git push origin main</span>
+</div>
+<div class="text-on-primary-container text-[12px]">
+                ➔ Trigger GitHub Actions ➔ Live URL
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Sección 1 — El Ecosistema: ¿Cuál es la diferencia entre Git y GitHub? -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-wider">01 · Fundamentos</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+          El Ecosistema: ¿Cuál es la diferencia entre Git y GitHub?
+        </h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg mb-space-lg">
+<!-- Tarjeta A: Git (Local) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between gap-space-md">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Git</h3>
+<span class="font-label-badge text-label-badge text-secondary">En tu computador / Local</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge">
+                LOCAL
+              </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-space-md">
+              Es el sistema de control de versiones instalado en el PC que guarda el historial de cambios (<strong class="text-on-surface">"la máquina del tiempo del código"</strong>).
+            </p>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-title-sm text-title-sm text-on-surface">Los 3 comandos base:</span>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low">
+<span class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-badge text-label-badge shrink-0">1</span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-space-md min-w-0">
+<code class="px-space-sm py-1 rounded bg-primary text-tertiary-fixed-dim font-label-code text-label-code shrink-0">git add</code>
+<span class="font-body-md text-body-md text-on-surface">Preparar los cambios en la caja.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low">
+<span class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-badge text-label-badge shrink-0">2</span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-space-md min-w-0">
+<code class="px-space-sm py-1 rounded bg-primary text-tertiary-fixed-dim font-label-code text-label-code shrink-0">git commit</code>
+<span class="font-body-md text-body-md text-on-surface">Sellar la caja con una etiqueta o mensaje.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-lg bg-surface-container-low">
+<span class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-badge text-label-badge shrink-0">3</span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-space-md min-w-0">
+<code class="px-space-sm py-1 rounded bg-primary text-tertiary-fixed-dim font-label-code text-label-code shrink-0">git push</code>
+<span class="font-body-md text-body-md text-on-surface">Enviar la caja a la nube.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Tarjeta B: GitHub (Nube) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between gap-space-md">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">cloud_done</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">GitHub</h3>
+<span class="font-label-badge text-label-badge text-secondary">En la nube / Remoto</span>
+</div>
+</div>
+<span class="px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge">
+                CLOUD
+              </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg">
+              Plataforma web donde se alojan los repositorios en internet para compartir, colaborar y automatizar tareas.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">folder_shared</span>
+<span class="font-title-sm text-title-sm text-on-surface">Compartir</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tu código accesible desde cualquier lugar.</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">groups</span>
+<span class="font-title-sm text-title-sm text-on-surface">Colaborar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Trabajo en equipo sin sobrescribir archivos.</span>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">precision_manufacturing</span>
+<span class="font-title-sm text-title-sm text-on-surface">Automatizar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Publicación automática con Actions y Pages.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bloque destacado de Analogía Visual -->
+<div class="bg-secondary-fixed text-on-secondary-fixed rounded-xl p-space-lg shadow-sm flex flex-col md:flex-row items-center gap-space-lg">
+<div class="w-14 h-14 rounded-xl bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[32px]">sports_esports</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-on-secondary-fixed-variant">Analogía Visual</span>
+<p class="font-headline-sm text-headline-sm text-on-secondary-fixed">
+            "Git es como guardar partidas en tu consola/PC; GitHub es la nube donde respaldas y compartes tus partidas con el mundo."
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Sección 2 — Anatomía del Despliegue Automático -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-wider">02 · Flujo CI/CD</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+          Anatomía del Despliegue Automático (¿Cómo llega el código a Internet?)
+        </h2>
+</div>
+<!-- Diagrama de flujo horizontal -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md">
+<div class="grid grid-cols-1 md:grid-cols-9 gap-space-sm items-center">
+<!-- Nodo 1 -->
+<div class="md:col-span-1 flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-primary text-[32px] mb-1">laptop_mac</span>
+<span class="font-title-sm text-title-sm text-on-surface">Código en PC</span>
+</div>
+<!-- Flecha 1 -->
+<div class="md:col-span-1 flex flex-col items-center justify-center text-secondary py-1">
+<span class="font-label-code text-label-code bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded mb-1">git push</span>
+<span class="material-symbols-outlined text-[24px] rotate-90 md:rotate-0">arrow_forward</span>
+</div>
+<!-- Nodo 2 -->
+<div class="md:col-span-1 flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-1">inventory_2</span>
+<span class="font-title-sm text-title-sm text-on-surface">Repositorio en GitHub</span>
+</div>
+<!-- Flecha 2 -->
+<div class="md:col-span-1 flex flex-col items-center justify-center text-secondary py-1">
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded mb-1">Activa</span>
+<span class="material-symbols-outlined text-[24px] rotate-90 md:rotate-0">arrow_forward</span>
+</div>
+<!-- Nodo 3 -->
+<div class="md:col-span-1 flex flex-col items-center text-center p-space-md rounded-xl bg-primary-container text-on-primary">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[32px] mb-1">smart_toy</span>
+<span class="font-title-sm text-title-sm text-on-primary">GitHub Actions (Robot)</span>
+</div>
+<!-- Flecha 3 -->
+<div class="md:col-span-1 flex flex-col items-center justify-center text-secondary py-1">
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded mb-1">Empaqueta Artifact</span>
+<span class="material-symbols-outlined text-[24px] rotate-90 md:rotate-0">arrow_forward</span>
+</div>
+<!-- Nodo 4 -->
+<div class="md:col-span-1 flex flex-col items-center text-center p-space-md rounded-xl bg-surface-container-low">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-1">dns</span>
+<span class="font-title-sm text-title-sm text-on-surface">GitHub Pages (Servidor Web)</span>
+</div>
+<!-- Flecha 4 -->
+<div class="md:col-span-1 flex flex-col items-center justify-center text-secondary py-1">
+<span class="material-symbols-outlined text-[24px] rotate-90 md:rotate-0">arrow_forward</span>
+</div>
+<!-- Nodo 5 -->
+<div class="md:col-span-1 flex flex-col items-center text-center p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[32px] mb-1">public</span>
+<span class="font-title-sm text-title-sm">URL Pública en el Navegador</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Sección 3 — Guía Práctica Paso a Paso: Configuración del Deployment en GitHub -->
+<section class="w-full py-space-xl bg-surface">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="flex flex-col gap-space-xs mb-space-lg">
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-wider">03 · Manos a la Obra</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">
+          Guía Práctica Paso a Paso: Configuración del Deployment en GitHub
+        </h2>
+</div>
+<div class="flex flex-col gap-space-lg">
+<!-- Paso 1 y Paso 2 -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Paso 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm shrink-0">1</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Subir el proyecto al Repositorio</h3>
+</div>
+<ul class="flex flex-col gap-space-sm font-body-lg text-body-lg text-on-surface-variant">
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">check_circle</span>
+<span>Verificar que exista un archivo <code class="px-1.5 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">index.html</code> en la raíz del proyecto.</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">check_circle</span>
+<span>Subir los archivos a la rama principal (<code class="px-1.5 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">main</code>) mediante <code class="px-1.5 py-0.5 rounded bg-surface-container font-label-code text-label-code text-on-surface">git push</code> o desde la interfaz web.</span>
+</li>
+</ul>
+</div>
+<!-- Paso 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm shrink-0">2</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Activar GitHub Pages en la configuración</h3>
+</div>
+<ul class="flex flex-col gap-space-sm font-body-lg text-body-lg text-on-surface-variant">
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">settings</span>
+<span>Ir a <strong class="text-on-surface">Settings</strong> (Configuración) &gt; <strong class="text-on-surface">Pages</strong> en el repositorio.</span>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] mt-0.5 shrink-0">toggle_on</span>
+<span>En <em>"Build and deployment &gt; Source"</em>, cambiar de <em>"Deploy from a branch"</em> a <strong class="text-secondary">GitHub Actions</strong>.</span>
+</li>
+</ul>
+</div>
+</div>
+<!-- Paso 3: Crear el archivo Workflow -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<span class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm shrink-0">3</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Crear el archivo Workflow</h3>
+</div>
+<code class="px-space-md py-1.5 rounded-lg bg-primary text-tertiary-fixed-dim font-label-code text-label-code">
+              .github/workflows/static.yml
+            </code>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0">folder_open</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<strong class="text-on-surface">Carpeta <code class="font-label-code text-label-code">.github/workflows/</code>:</strong> Es el lugar especial donde GitHub busca las instrucciones automáticas del robot.
+              </p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0">space_bar</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+<strong class="text-on-surface">Formato YAML (<code class="font-label-code text-label-code">.yml</code>):</strong> Lenguaje de configuración donde <strong class="text-on-surface">la indentación con espacios es obligatoria</strong>.
+              </p>
+</div>
+</div>
+<div class="pt-space-xs">
+<span class="font-title-sm text-title-sm text-on-surface block mb-space-sm">Las 4 acciones clave del archivo:</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-badge text-label-badge">01</span>
+<span class="material-symbols-outlined text-secondary text-[22px]">download</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface">Checkout</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">El robot descarga el código del repositorio.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-badge text-label-badge">02</span>
+<span class="material-symbols-outlined text-secondary text-[22px]">tune</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface">Configure Pages</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Prepara el entorno de GitHub Pages.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-badge text-label-badge">03</span>
+<span class="material-symbols-outlined text-secondary text-[22px]">archive</span>
+</div>
+<h4 class="font-title-md text-title-md text-on-surface">Upload Artifact</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Empaqueta los archivos web con el nombre <code class="font-label-code text-label-code text-on-surface">"github-pages"</code>.</p>
+</div>
+<div class="p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2 py-0.5 rounded bg-on-tertiary-fixed text-tertiary-fixed font-label-badge text-label-badge">04</span>
+<span class="material-symbols-outlined text-[22px]">rocket_launch</span>
+</div>
+<h4 class="font-title-md text-title-md">Deploy Pages</h4>
+<p class="font-body-md text-body-md">Publica el paquete en el servidor y genera el enlace web.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Paso 4: Verificar la ejecución en la pestaña Actions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<span class="w-10 h-10 rounded-xl bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm shrink-0">4</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Verificar la ejecución en la pestaña Actions</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-space-md"><span class="material-symbols-outlined text-amber-600 text-[28px]" style="font-variation-settings: &quot;FILL&quot; 1;">pending</span><div><span class="font-title-sm text-title-sm text-amber-950 block">Ícono amarillo</span><span class="font-body-md text-body-md text-amber-900">En proceso.</span></div></div>
+<div class="p-space-md rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+<div>
+<span class="font-title-sm text-title-sm block">Ícono verde</span>
+<span class="font-body-md text-body-md">Despliegue exitoso.</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-error-container text-on-error-container flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &quot;FILL&quot; 1;">cancel</span>
+<div>
+<span class="font-title-sm text-title-sm block">Ícono rojo</span>
+<span class="font-body-md text-body-md">Error en logs.</span>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px]">open_in_new</span>
+<span class="font-body-lg text-body-lg font-semibold">
+              Abrir la URL final generada y comprobar el portal funcionando en vivo.
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Sección 4 — Tip de Buenas Prácticas / Errores Comunes (Mini-guía de supervivencia) -->
+<section class="w-full py-space-xl bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-margin">
+<div class="bg-error-container text-on-error-container rounded-xl p-space-lg shadow-md">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &quot;FILL&quot; 1;">warning</span>
+<div>
+<span class="font-label-badge text-label-badge uppercase tracking-wider block">04 · Mini-guía de supervivencia</span>
+<h2 class="font-headline-md text-headline-md">
+              Tip de Buenas Prácticas / Errores Comunes a Evitar en Clase
+            </h2>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md shadow-sm flex items-start gap-space-md"><span class="w-8 h-8 rounded-lg bg-error text-on-error flex items-center justify-center font-label-badge text-label-badge shrink-0">1</span><div><h3 class="font-title-md text-title-md text-on-surface mb-1">Falta el archivo <code class="font-label-code text-label-code">index.html</code></h3><p class="font-body-md text-body-md text-on-surface-variant">Olvidar incluir el archivo <code class="font-label-code text-label-code">index.html</code> en la raíz del repositorio causa errores 404 en la web.</p></div></div>
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<span class="w-8 h-8 rounded-lg bg-error text-on-error flex items-center justify-center font-label-badge text-label-badge shrink-0">2</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Indentación rota en <code class="font-label-code text-label-code">.yml</code></h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Romper la indentación (espacios) en el archivo <code class="font-label-code text-label-code">.yml</code> provoca fallos inmediatos.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest text-on-surface rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<span class="w-8 h-8 rounded-lg bg-error text-on-error flex items-center justify-center font-label-badge text-label-badge shrink-0">3</span>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface mb-1">Workflows duplicados</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tener más de un workflow desplegando al mismo tiempo (duplicidad de artefactos).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<!-- Interactive JavaScript for Category Filter Micro-Interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
+      const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filterValue = button.getAttribute('data-filter');
+
+          // Toggle Active Button Styles
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+            btn.classList.add('text-on-surface-variant');
+          });
+          button.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+          button.classList.remove('text-on-surface-variant');
+
+          // Filter Cards
+          projectCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.display = 'flex';
+              card.style.opacity = '1';
+            } else {
+              card.style.display = 'none';
+              card.style.opacity = '0';
+            }
+          });
+        });
+      });
+    });
+  </script>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low text-on-surface-variant mt-space-xl border-t border-outline-variant/30">
+<div class="max-w-[1440px] mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">school</span>
+<span class="font-title-md text-title-md text-on-surface">INSUCO Chile</span>
+</div>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Instituto Superior de Comercio. Especialidad Técnico Profesional en Programación. Módulo de Sistemas Operativos 2026.
+          </p>
+<div class="inline-flex items-center gap-2 px-space-sm py-1 bg-surface-container rounded font-label-badge text-label-badge text-secondary font-medium">
+<span>PROGRAMACIÓN &amp; SISTEMAS</span>
+</div>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ejes Formativos</h4>
+<ul class="space-y-space-xs font-body-sm text-body-sm">
+<li>• Arquitectura de Software y Sistemas Operativos</li>
+<li>• Automatización por Consola de Comandos y Scripts</li>
+<li>• Redes de Computadores y Protocolos TCP/IP</li>
+<li>• Control de Versiones con Git y GitHub</li>
+<li>• Integración y Despliegue Continuo (CI/CD)</li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Docente Técnico</h4>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold mb-1">Prof. Álvaro Tabilo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Docente Especialidad Programación &amp; Arquitectura de Software</p>
+
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ecosistema Web TI</h4>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Desarrollo práctico con 11 proyectos satélites en repositorios independientes, workflows en GitHub Actions y entrega continua en GitHub Pages.
+          </p>
+<div class="font-label-badge text-label-badge bg-surface-container px-space-sm py-1 rounded inline-block text-on-surface-variant font-mono">
+            v2.6.4-stable-insuco
+          </div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm">
+<div class="text-center sm:text-left">
+<span>© 2026 INSUCO · Especialidad Programación. Portal Integrador de Proyectos Técnicos.</span>
+</div>
+<div class="flex items-center gap-space-md font-label-code text-label-code text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Repositorio Central</a>
+<a class="hover:text-secondary transition-colors" href="#glosario-tecnico">Glosario Simple</a>
+<a class="hover:text-secondary transition-colors" href="#proyectos">11 Proyectos</a>
+</div>
+</div>
+</div>
+</footer>
+
+
+</body></html>
