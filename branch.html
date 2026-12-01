@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>INSUCO · Portal Integrador de Sistemas Operativos 2026</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#000000",
+            "surface-tint": "#565e74",
+            "on-secondary-fixed-variant": "#004b73",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "surface-dim": "#cbdbf5",
+            "on-primary-container": "#7c839b",
+            "inverse-surface": "#213145",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#00476e",
+            "outline": "#76777d",
+            "tertiary": "#000000",
+            "primary-container": "#131b2e",
+            "on-tertiary-container": "#009668",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c6c6cd",
+            "tertiary-container": "#002113",
+            "surface-container-high": "#dce9ff",
+            "surface-variant": "#d3e4fe",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container-highest": "#d3e4fe",
+            "secondary-container": "#5bb8fe",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#001d31",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary-fixed": "#cce5ff",
+            "surface-bright": "#f8f9ff",
+            "on-error": "#ffffff",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed": "#131b2e",
+            "background": "#f8f9ff",
+            "on-surface-variant": "#45464d",
+            "on-surface": "#0b1c30",
+            "primary-fixed-dim": "#bec6e0",
+            "surface": "#f8f9ff",
+            "secondary": "#006398",
+            "on-tertiary": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#dae2fd",
+            "on-primary-fixed-variant": "#3f465c",
+            "inverse-primary": "#bec6e0",
+            "on-tertiary-fixed": "#002113",
+            "tertiary-fixed": "#6ffbbe",
+            "on-background": "#0b1c30",
+            "surface-container-low": "#eff4ff",
+            "secondary-fixed-dim": "#93ccff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "2rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Inter"],
+            "title-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-code": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "label-badge": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-sm": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "800" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-code": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Header / Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 max-w-[1440px] mx-auto px-margin flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md shrink-0">
+<img alt="Logo INSUCO SO 2026" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrASBx8y3N-oapqat-QfllvWzyyH_A2oZZu3tA9nYC23NNSZbLeyZVpJDrg1460sW9XHPqT6i-Xgg5ES5GRnJrkGgm4AaaJqySvwl1ZgdGMSUvv1a2HBKl0k3wzEqxfR_O25-OfYzM663X0157S0CwXRnpCdfGUY1L68MMQVboDzbQNcJX-TDi8S_k_MmtSbNKhJy4LaTWrWzy79stD0CnwqjtNTdiTM9h7NLVRkfXyO"/>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface tracking-tight whitespace-nowrap">INSUCO · Sistemas Operativos 2026</span>
+<span class="font-label-badge text-label-badge text-secondary font-semibold uppercase tracking-wider">Especialidad Programación · Ecosistema Web TI</span>
+</div>
+</div>
+<nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded">
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="inicio" href="#">Inicio</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="el-modelo" href="#modelo-practico">El Modelo Práctico</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="topologia" href="#topologia">Arquitectura Hub &amp; Satélites</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="los-11-proyectos" href="#proyectos">Los 11 Proyectos</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="ramas-y-funcionalidades" href="#ramas">Ramas &amp; Funcionalidades</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="glosario" href="#glosario-tecnico">Glosario Simple</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="arquitectura-ci-cd" href="#cicd">CI/CD &amp; Deploy</a>
+<a class="px-space-sm py-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="recursos" href="#soporte">Recursos</a>
+</nav>
+<div class="flex items-center gap-space-sm shrink-0">
+<div class="hidden sm:flex items-center bg-surface-container-low px-space-xs py-1 rounded text-on-surface-variant">
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded bg-surface-container-lowest text-secondary shadow-[0_1px_4px_rgba(0,0,0,0.05)]" href="#glosario-tecnico">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+<span>Glosario</span>
+</a>
+<a class="flex items-center gap-1 px-space-sm py-1 font-label-code text-label-code rounded text-on-surface-variant hover:text-on-surface" href="#cicd">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Pipeline</span>
+</a>
+</div>
+<a class="hidden md:inline-flex items-center px-space-md py-2 bg-secondary text-on-secondary font-title-sm text-title-sm rounded hover:bg-on-secondary-container transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.08)]" href="#proyectos">
+          Explorar 11 Proyectos
+        </a>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">code</span>
+</div>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- HERO PRINCIPAL -->
+<section class="relative w-full bg-surface-container-low px-margin py-space-xl overflow-hidden">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center relative z-10">
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="inline-flex items-center gap-2 px-space-sm py-1 bg-surface-container rounded-full w-fit">
+<span class="material-symbols-outlined text-secondary text-[18px]">alt_route</span>
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-wider">Módulo Git &amp; GitHub · INSUCO 2026</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+          Trabajo en Equipo y Ramas (Branches): Desarrollando Nuevas Funcionalidades
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          Guía práctica para trabajar con Git Branch, Feature Branches, Pull Requests y Merges limpios sin romper el código de producción.
+        </p>
+<div class="flex flex-wrap items-center gap-space-md pt-2">
+<a class="inline-flex items-center gap-2 px-space-md py-3 bg-secondary text-on-secondary font-title-sm text-title-sm rounded-lg hover:bg-on-secondary-container transition-all shadow-sm" href="#seccion-1">
+<span>Comenzar Tutorial</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-space-md py-3 bg-surface-container text-on-surface font-title-sm text-title-sm rounded-lg hover:bg-surface-container-high transition-all" href="#seccion-2">
+<span>Ver Flujo Profesional</span>
+</a>
+</div>
+</div>
+<!-- Panel lateral de objetivo de hoy y comando rápido -->
+<div class="lg:col-span-5 bg-primary-container text-on-primary rounded-xl p-space-lg shadow-xl relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[180px]">terminal</span>
+</div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge text-secondary-fixed bg-secondary-fixed/10 px-space-sm py-1 rounded">SESIÓN PRÁCTICA #04</span>
+<span class="flex h-2.5 w-2.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
+</div>
+<div class="space-y-space-md">
+<div>
+<h3 class="font-title-md text-title-md text-on-primary mb-1">Objetivo de Hoy</h3>
+<p class="font-body-sm text-body-sm text-inverse-primary">Dominar la creación de ramas aisladas y la resolución colaborativa de conflictos.</p>
+</div>
+<div class="bg-surface-container-lowest/10 rounded-lg p-space-sm">
+<span class="font-label-badge text-label-badge text-inverse-primary uppercase block mb-1">Comando Clave del Día</span>
+<div class="flex items-center justify-between bg-surface-container-lowest/5 px-space-sm py-2 rounded font-label-code text-label-code text-tertiary-fixed">
+<code>git checkout -b feature/nueva-funcionalidad</code>
+<span class="material-symbols-outlined text-[16px] text-inverse-primary cursor-pointer hover:text-white" title="Copiar comando">content_copy</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 01: ¿Qué es una Rama (Branch) y Por Qué las Usamos? -->
+<section class="w-full bg-surface px-margin py-space-xl" id="seccion-1">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
+<div>
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-widest block mb-1">SECCIÓN 01</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">¿Qué es una Rama (Branch) y Por Qué las Usamos?</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Comprende el concepto fundamental detrás del versionado paralelo en equipos de desarrollo modernos.
+        </p>
+</div>
+<!-- Explicación & Analogía -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-lg">
+<div class="lg:col-span-7 bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">fork_right</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">La Rama Principal y los Talleres Privados</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+              La rama principal (<code class="font-label-code bg-surface-container px-1 py-0.5 rounded text-secondary">main</code>) contiene siempre el código limpio, probado y listo para producción. Una <span class="font-semibold text-on-surface">rama (branch)</span> actúa como una línea de tiempo paralela o un taller privado donde puedes experimentar, programar componentes enteros y cometer errores sin afectar jamás el sistema principal que usan los clientes.
+            </p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-1 text-on-surface font-title-sm text-title-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">lightbulb</span>
+<span>Analogía Gamer INSUCO</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              "Es como clonar tu videojuego favorito para probar un mod o truco arriesgado sin dañar tu partida principal guardada. Si el mod funciona, lo fusionas con tu avance; si crashea, simplemente borras el clon."
+            </p>
+</div>
+</div>
+<!-- Comandos Clave en Tarjetas Estilizadas -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-sm text-title-sm text-on-surface">Listar Ramas Existentes</span>
+<span class="font-label-badge text-label-badge bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded">Básico</span>
+</div>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-3 rounded-lg flex items-center justify-between">
+<code>git branch</code>
+<span class="material-symbols-outlined text-inverse-primary text-[16px]">terminal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Muestra todas las ramas locales y resalta con un asterisco (*) la rama en la que estás trabajando actualmente.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-sm text-title-sm text-on-surface">Crear y Cambiar de Rama</span>
+<span class="font-label-badge text-label-badge bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded">Esencial</span>
+</div>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-3 rounded-lg flex items-center justify-between">
+<code>git checkout -b feature/login</code>
+<span class="material-symbols-outlined text-inverse-primary text-[16px]">terminal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Crea instantáneamente un nuevo espacio de trabajo aislado basado en tu estado actual y te transporta a él.</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-2">
+<span class="font-title-sm text-title-sm text-on-surface">Volver a la Rama Principal</span>
+<span class="font-label-badge text-label-badge bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded">Navegación</span>
+</div>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-3 rounded-lg flex items-center justify-between">
+<code>git switch main</code>
+<span class="material-symbols-outlined text-inverse-primary text-[16px]">terminal</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Te regresa de forma limpia y segura al tronco principal del proyecto.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 02: El Flujo de Trabajo Profesional (Feature Branch Workflow) -->
+<section class="w-full bg-surface-container-low px-margin py-space-xl" id="seccion-2">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
+<div>
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-widest block mb-1">SECCIÓN 02</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">El Flujo de Trabajo Profesional (Feature Branch Workflow)</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          El estándar industrial que siguen las empresas de software y equipos ágiles en todo el mundo.
+        </p>
+</div>
+<!-- Diagrama de flujo visual paso a paso de izquierda a derecha -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm overflow-x-auto">
+<div class="flex items-center justify-between min-w-[1000px] gap-space-sm py-space-md">
+<!-- Paso 1 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-sm text-title-sm">1</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Rama main</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Código estable en producción.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded text-secondary">Estable</span>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+<!-- Paso 2 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-sm text-title-sm">2</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Crear Rama</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aislamiento de la nueva tarea.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded text-secondary">git checkout -b</span>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+<!-- Paso 3 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-sm text-title-sm">3</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Feature Branch</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Trabajo local en tu módulo.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded text-secondary">Commits locales</span>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+<!-- Paso 4 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-sm text-title-sm">4</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">git push</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Subida al repositorio remoto.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container px-2 py-0.5 rounded text-secondary">Nube GitHub</span>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+<!-- Paso 5 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-title-sm text-title-sm">5</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Pull Request</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Petición de revisión en equipo.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded">Code Review</span>
+</div>
+<div class="flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">arrow_forward</span>
+</div>
+<!-- Paso 6 -->
+<div class="flex flex-col items-center text-center flex-1 bg-surface-container-low p-space-md rounded-xl h-44 justify-between">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-sm text-title-sm">6</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Merge &amp; Main</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Integración y despliegue final.</p>
+</div>
+<span class="font-label-badge text-label-badge bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded">Actualizado</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 03: Guía Paso a Paso: De la Rama al Despliegue en Equipo -->
+<section class="w-full bg-surface px-margin py-space-xl">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
+<div>
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-widest block mb-1">SECCIÓN 03</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Guía Paso a Paso: De la Rama al Despliegue en Equipo</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Ejecuta este laboratorio paso a paso para completar tu asignación de programación.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Paso 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge bg-secondary text-on-secondary px-2.5 py-1 rounded">PASO 01</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Terminal local</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Crear y aislar la rama de trabajo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Asegúrate de estar en la rama principal actualizada y crea tu rama específica para la tarea asignada (por ejemplo, el módulo de contacto).
+          </p>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-space-md rounded-lg space-y-1">
+<p>git checkout main</p>
+<p>git pull origin main</p>
+<p class="text-white">git checkout -b feature/modulo-contacto</p>
+</div>
+</div>
+<!-- Paso 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge bg-secondary text-on-secondary px-2.5 py-1 rounded">PASO 02</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Git Push &amp; Cloud</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Desarrollar y sincronizar con la nube</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Codifica tu solución en tu editor favorito, realiza los commits locales necesarios y sube tu rama remota al repositorio compartido en GitHub.
+          </p>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-space-md rounded-lg space-y-1">
+<p>git add .</p>
+<p>git commit -m "feat: agrega formulario de contacto inicial"</p>
+<p class="text-white">git push origin feature/modulo-contacto</p>
+</div>
+</div>
+<!-- Paso 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge bg-secondary text-on-secondary px-2.5 py-1 rounded">PASO 03</span>
+<span class="font-label-code text-label-code text-on-surface-variant">GitHub Web Interface</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Abrir un Pull Request (PR)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Entra a GitHub, haz clic en "Compare &amp; pull request", describe los cambios realizados y solicita la revisión de tus compañeros o profesor.
+          </p>
+<div class="bg-surface-container-lowest p-space-md rounded-lg space-y-2 border border-outline-variant/20">
+<div class="flex items-center gap-2 font-title-sm text-title-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">rule</span>
+<span>Revisión de Código Obligatoria</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">El PR permite discutir mejoras, detectar errores de sintaxis antes de fundir y mantener el estándar de calidad INSUCO.</p>
+</div>
+</div>
+<!-- Paso 4 -->
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-badge text-label-badge bg-secondary text-on-secondary px-2.5 py-1 rounded">PASO 04</span>
+<span class="font-label-code text-label-code text-on-surface-variant">Merge &amp; Sync</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Fusionar (Merge) y actualizar local</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Una vez aprobado el PR en GitHub, realiza el merge a <code class="font-label-code bg-surface-container px-1 rounded text-secondary">main</code> y actualiza tu entorno de desarrollo local.
+          </p>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-space-md rounded-lg space-y-1">
+<p>git switch main</p>
+<p class="text-white">git pull origin main</p>
+<p>git branch -d feature/modulo-contacto</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECCIÓN 04: Mini-Guía de Supervivencia: ¿Qué Hacer ante un Conflicto de Código (Merge Conflict)? -->
+<section class="w-full bg-surface-container-low px-margin py-space-xl">
+<div class="max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
+<div>
+<span class="font-label-badge text-label-badge text-error uppercase tracking-widest block mb-1">SECCIÓN 04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Mini-Guía de Supervivencia: ¿Qué Hacer ante un Conflicto?</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          No entres en pánico. Los conflictos de código son normales cuando dos programadores modifican las mismas líneas en paralelo.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Explicación de por qué ocurren -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">¿Por qué ocurren los Conflictos?</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-space-md">
+            Ocurren automáticamente cuando Git no puede decidir cuál versión conservar porque tú y un compañero editaron exactamente la misma sección de un archivo de forma diferente. Git detiene el proceso de fusión y te pide que tomes la decisión humana final.
+          </p>
+<!-- Marcas de conflicto visualizadas -->
+<div class="bg-[#0f172a] rounded-lg p-space-md font-label-code text-label-code text-inverse-surface space-y-1 text-xs">
+<p class="text-error-container">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (Tu versión actual)</p>
+<p class="text-white">const puerto = 3000;</p>
+<p class="text-secondary-fixed">=======</p>
+<p class="text-white">const puerto = 8080;</p>
+<p class="text-tertiary-fixed">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/servidor (Rama remota)</p>
+</div>
+</div>
+<!-- 3 pasos para resolverlo -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-title-sm text-title-sm shrink-0">1</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Identificar las Marcas de Conflicto</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Abre el archivo señalado por Git en tu editor de código (VS Code). Busca los bloques delimitados por <code class="font-label-code bg-surface-container px-1 rounded">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code class="font-label-code bg-surface-container px-1 rounded">=======</code> y <code class="font-label-code bg-surface-container px-1 rounded">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-title-sm text-title-sm shrink-0">2</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Editar el Archivo y Borrar Marcas</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conversa con tu equipo, decide qué código debe prevalecer (o combínalo manualmente) y elimina por completo las líneas con flechas y signos de igual.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-title-sm text-title-sm shrink-0">3</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface mb-1">Confirmar la Solución (Add &amp; Commit)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Marca el conflicto como resuelto añadiendo el archivo al área de ensayo y generando un commit final de resolución.</p>
+<div class="bg-primary-container text-tertiary-fixed font-label-code text-label-code p-2 rounded mt-2 text-xs">
+                git add . &amp;&amp; git commit -m "fix: resuelve conflicto de puerto en servidor"
+              </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<!-- Interactive JavaScript for Category Filter Micro-Interactions -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
+      const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filterValue = button.getAttribute('data-filter');
+
+          // Toggle Active Button Styles
+          filterButtons.forEach(btn => {
+            btn.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+            btn.classList.add('text-on-surface-variant');
+          });
+          button.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+          button.classList.remove('text-on-surface-variant');
+
+          // Filter Cards
+          projectCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (filterValue === 'all' || cardCategory === filterValue) {
+              card.style.display = 'flex';
+              card.style.opacity = '1';
+            } else {
+              card.style.display = 'none';
+              card.style.opacity = '0';
+            }
+          });
+        });
+      });
+    });
+  </script>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-low text-on-surface-variant mt-space-xl border-t border-outline-variant/30">
+<div class="max-w-[1440px] mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-space-sm mb-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">school</span>
+<span class="font-title-md text-title-md text-on-surface">INSUCO Chile</span>
+</div>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Instituto Superior de Comercio. Especialidad Técnico Profesional en Programación. Módulo de Sistemas Operativos 2026.
+          </p>
+<div class="inline-flex items-center gap-2 px-space-sm py-1 bg-surface-container rounded font-label-badge text-label-badge text-secondary font-medium">
+<span>PROGRAMACIÓN &amp; SISTEMAS</span>
+</div>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ejes Formativos</h4>
+<ul class="space-y-space-xs font-body-sm text-body-sm">
+<li>• Arquitectura de Software y Sistemas Operativos</li>
+<li>• Automatización por Consola de Comandos y Scripts</li>
+<li>• Redes de Computadores y Protocolos TCP/IP</li>
+<li>• Control de Versiones con Git y GitHub</li>
+<li>• Integración y Despliegue Continuo (CI/CD)</li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Docente Técnico</h4>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold mb-1">Prof. Álvaro Tabilo</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Docente Especialidad Programación &amp; Arquitectura de Software</p>
+</div>
+<div>
+<h4 class="font-title-sm text-title-sm text-on-surface uppercase tracking-wider mb-space-sm">Ecosistema Web TI</h4>
+<p class="font-body-sm text-body-sm leading-relaxed mb-space-sm">
+            Desarrollo práctico con 11 proyectos satélites en repositorios independientes, workflows en GitHub Actions y entrega continua en GitHub Pages.
+          </p>
+<div class="font-label-badge text-label-badge bg-surface-container px-space-sm py-1 rounded inline-block text-on-surface-variant font-mono">
+            v2.6.4-stable-insuco
+          </div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm">
+<div class="text-center sm:text-left">
+<span>© 2026 INSUCO · Especialidad Programación. Portal Integrador de Proyectos Técnicos.</span>
+</div>
+<div class="flex items-center gap-space-md font-label-code text-label-code text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#">Repositorio Central</a>
+<a class="hover:text-secondary transition-colors" href="#glosario-tecnico">Glosario Simple</a>
+<a class="hover:text-secondary transition-colors" href="#proyectos">11 Proyectos</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
